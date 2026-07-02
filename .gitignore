@@ -1,0 +1,39 @@
+# ── Build artifacts ────────────────────────────────────────────────
+build/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# ── Machine-specific binary caches (regenerate with cachegen) ──────
+data_cache/*.bars
+
+# ── Credentials — NEVER commit real API keys ───────────────────────
+.env
+*.env
+config.local.json
+secrets.json
+*credentials*
+
+# ── Visual Studio / IDE artifacts ──────────────────────────────────
+.vs/
+*.vcxproj.user
+
+# ── Logs ───────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Operator emergency-stop file (never source-controlled) ─────────
+KILL_SWITCH
+
+# ── Stray local artifacts (do not belong in the repo) ──────────────
+*.zip
+Win64OpenSSL*.exe
+
+# ── NOT ignored (intentionally tracked) ────────────────────────────
+#   config.json                 — placeholder credentials only; safe to commit
+#   data/*.csv                  — the research dataset (do NOT ignore)
+#   data_cache/universe_100.txt — small generated ticker list (gate input)
+#   CMakeLists.txt, *.hpp, *.cpp, *.md, scripts/, bench/

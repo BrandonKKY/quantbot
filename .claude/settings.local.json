@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($tools = \"cmake\", \"git\", \"g++\", \"cl\", \"ninja\"; foreach \\($t in $tools\\) { $c = Get-Command $t -ErrorAction SilentlyContinue; if \\($c\\) { Write-Output \"$t : $\\($c.Source\\)\" } else { Write-Output \"$t : NOT FOUND\" } })",
+      "PowerShell(cmake -S . -B build)",
+      "PowerShell(Set-Location build; .\\\\quantbot.exe; Write-Output \"exit code: $LASTEXITCODE\"; Set-Location ..)",
+      "PowerShell(New-Item -ItemType Directory -Force data | Out-Null; $pairs = @{ \"SPY\" = \"spy.us\"; \"QQQ\" = \"qqq.us\"; \"IWM\" = \"iwm.us\"; \"GLD\" = \"gld.us\" }; foreach \\($k in $pairs.Keys\\) { try { Invoke-WebRequest -Uri \"https://stooq.com/q/d/l/?s=$\\($pairs[$k]\\)&i=d\" -OutFile \"data\\\\$k.csv\" -UseBasicParsing -TimeoutSec 30 } catch { Write-Output \"$k FAILED: $\\($_.Exception.Message\\)\" } }; Get-ChildItem data | ForEach-Object { $lines = \\(Get-Content $_.FullName | Measure-Object -Line\\).Lines; Write-Output \"$\\($_.Name\\): $lines lines\" }; Get-Content data\\\\SPY.csv -TotalCount 3)",
+      "PowerShell(New-Item -ItemType Directory -Force bench | Out-Null; $base = Get-Content config.json -Raw | ConvertFrom-Json; $base.risk.risk_per_trade_pct = 0.01; $base.risk.max_portfolio_drawdown_pct = 0.20; $base | ConvertTo-Json -Depth 10 | Out-File bench\\\\B_crossover_1pct.json -Encoding utf8; $base.risk.max_portfolio_drawdown_pct = 0.25; $base.strategy | Add-Member -NotePropertyName \"entry_mode\" -NotePropertyValue \"trend\" -Force; $base.strategy | Add-Member -NotePropertyName \"reentry_cooldown_bars\" -NotePropertyValue 5 -Force; $base.strategy.time_stop_bars = 0; $base | ConvertTo-Json -Depth 10 | Out-File bench\\\\C_trend_adx15.json -Encoding utf8; $base.strategy.min_adx = 0.0; $base | ConvertTo-Json -Depth 10 | Out-File bench\\\\D_trend_noadx.json -Encoding utf8; Get-ChildItem bench | Select-Object -ExpandProperty Name)",
+      "PowerShell(powershell -ExecutionPolicy Bypass -File scripts\\\\download_universe.ps1)",
+      "mcp__visualize__read_me",
+      "mcp__visualize__show_widget",
+      "PowerShell(cmd /c '\"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\VC\\\\Auxiliary\\\\Build\\\\vcvars64.bat\" >nul && ninja -C build')",
+      "PowerShell($t = Compare-Object \\(Get-Content logs/baseline_trades.csv\\) \\(Get-Content logs/backtest_trades.csv\\); $e = Compare-Object \\(Get-Content logs/baseline_equity.csv\\) \\(Get-Content logs/backtest_equity.csv\\); \"trades diff lines: $\\(@\\($t\\).Count\\)\"; \"equity diff lines: $\\(@\\($e\\).Count\\)\")",
+      "PowerShell(cd \"C:\\\\Users\\\\Acer\\\\OneDrive\\\\Desktop\\\\my-quant-bot\"; $env:PATH = \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\2022\\\\Community\\\\VC\\\\Tools\\\\MSVC\\\\14.44.35112\\\\bin\\\\Hostx64\\\\x64;\" + $env:PATH; cmake --build build --target quantbot 2>&1 | Select-Object -Last 25)",
+      "WebSearch",
+      "WebFetch(domain:docs.alpaca.markets)",
+      "Bash(./build/backtest.exe config.json --data data)",
+      "Bash(./build/backtest.exe config_expanded_rot.json --data data)",
+      "Bash(python -m pip install --quiet statsmodels scipy seaborn nbconvert nbformat ipykernel)",
+      "Bash(python -c \"import statsmodels, scipy, seaborn, nbconvert; print\\('statsmodels', statsmodels.__version__\\); print\\('scipy', scipy.__version__\\); print\\('seaborn', seaborn.__version__\\)\")",
+      "Bash(python -c ' *)",
+      "Bash(python -c \"import ccxt; print\\('ccxt', ccxt.__version__\\)\")",
+      "Bash(pip install *)",
+      "Bash(python run_carry.py)",
+      "Bash(python build_carry_notebook.py)",
+      "Bash(awk '{print $6,$7}')"
+    ]
+  }
+}

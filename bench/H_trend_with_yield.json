@@ -1,0 +1,45 @@
+{
+    "symbols":  [ "SPY", "QQQ", "IWM", "GLD" ],
+    "strategy_mode":  "SWING_TRADING",
+    "is_live":  false,
+    "poll_interval_seconds":  900,
+    "api_key_id":  "X",
+    "api_secret_key":  "X",
+    "risk":  {
+                 "max_capital_per_trade_pct":  0.25,
+                 "risk_per_trade_pct":  0.025,
+                 "max_portfolio_drawdown_pct":  0.25,
+                 "max_daily_loss_pct":  0.03,
+                 "stop_loss_pct":  0.08,
+                 "take_profit_pct":  0.15,
+                 "atr_stop_multiplier":  4,
+                 "max_open_positions":  4
+             },
+    "strategy":  {
+                     "ema_fast_period":  20,
+                     "ema_slow_period":  50,
+                     "atr_period":  14,
+                     "history_bars":  300,
+                     "bar_timeframe":  "1Day",
+                     "min_atr_pct":  0.0,
+                     "trend_ema_period":  200,
+                     "adx_period":  14,
+                     "min_adx":  0,
+                     "rel_vol_period":  20,
+                     "min_rel_vol":  0.0,
+                     "trail_atr_multiplier":  0,
+                     "time_stop_bars":  0,
+                     "flatten_eod_minutes":  0,
+                     "entry_mode":  "trend",
+                     "reentry_cooldown_bars":  5,
+                     "options_cc_enabled":  true,
+                     "options_cc_delta":  0.30,
+                     "options_cc_premium_yield":  0.01
+                 },
+    "backtest":  {
+                     "initial_cash":  100000,
+                     "slippage_bps":  2.0,
+                     "commission_per_share":  0.0,
+                     "data_dir":  "data"
+                 }
+}
