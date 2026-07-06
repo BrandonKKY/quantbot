@@ -37,3 +37,9 @@ Win64OpenSSL*.exe
 #   data/*.csv                  — the research dataset (do NOT ignore)
 #   data_cache/universe_100.txt — small generated ticker list (gate input)
 #   CMakeLists.txt, *.hpp, *.cpp, *.md, scripts/, bench/
+__pycache__/
+*.pyc
+.env
+.claude/
+test_connections.py
+*.bars
